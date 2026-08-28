@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokéCursor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-text">
+          <h1>PokéCursor</h1>
+        </div>
+      </div>
+      <div class="power-wrapper">
+        <label class="switch" title="Toggle Extension">
+          <input type="checkbox" id="masterToggle" checked>
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Sandbox -->
+    <div class="sandbox-card" id="sandboxStage">
+      <div class="sandbox-info">
+        <span class="sandbox-title">Interactive Sandbox</span>
+        <span class="sandbox-hint">Move mouse & click here to test!</span>
+      </div>
+      <div class="sandbox-interactive-elements">
+        <button class="test-btn primary" id="testHoverBtn">Hover Me</button>
+        <button class="test-btn accent" id="testClickBtn">Click FX</button>
+        <input type="text" class="test-input" placeholder="Type text..." />
+      </div>
+    </div>
+
+    <!-- Nav Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="presets">Presets</button>
+      <button class="tab-btn" data-tab="trails">Trail FX</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </nav>
+
+    <!-- Content -->
+    <main class="tab-content-container">
+      
+      <section class="tab-page active" id="tab-presets">
+        <div class="preset-grid" id="presetGrid"></div>
+      </section>
+
+      <section class="tab-page" id="tab-trails">
+        <div class="card">
+          <div class="control-header">
+            <h3>Particle Trails</h3>
+            <label class="switch tiny">
+              <input type="checkbox" id="trailToggle" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="control-group">
+            <label for="trailStyle">Style</label>
+            <select id="trailStyle" class="select-dropdown">
+              <option value="cybersparks">Electric Sparks</option>
+              <option value="stardust">Stars</option>
+              <option value="liquidbubbles">Bubbles</option>
+              <option value="none">Disabled</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <div class="control-header">
+              <label for="trailLength">Lifetime</label>
+              <span id="trailLengthVal">25 frames</span>
+            </div>
+            <input type="range" id="trailLength" min="10" max="60" value="25" class="range-slider">
+          </div>
+          <div class="control-group">
+            <div class="control-header">
+              <label for="trailDensity">Density</label>
+              <span id="trailDensityVal">Medium</span>
+            </div>
+            <input type="range" id="trailDensity" min="1" max="5" value="3" class="range-slider">
+          </div>
+          <div class="control-group">
+            <div class="control-header">
+              <label for="particleSize">Size</label>
+              <span id="particleSizeVal">4px</span>
+            </div>
+            <input type="range" id="particleSize" min="2" max="12" value="4" class="range-slider">
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-page" id="tab-settings">
+        <div class="card">
+          <h3>Web Audio</h3>
+          <div class="control-header">
+            <label for="audioToggle">Enable Audio FX</label>
+            <label class="switch tiny">
+              <input type="checkbox" id="audioToggle" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="control-group">
+            <label for="soundPreset">Sound Profile</label>
+            <select id="soundPreset" class="select-dropdown">
+              <option value="bubble">Soft Drop</option>
+              <option value="mechanical">Click</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <div class="control-header">
+              <label for="audioVolume">Volume</label>
+              <span id="audioVolumeVal">40%</span>
+            </div>
+            <input type="range" id="audioVolume" min="0" max="100" value="40" class="range-slider">
+          </div>
+        </div>
+        <div class="card margin-top">
+          <h3>Per-Site Control</h3>
+          <div class="current-site-row">
+            <span class="site-label">Current Domain:</span>
+            <span class="site-domain" id="currentDomain">Detecting...</span>
+          </div>
+          <button class="btn-toggle-site" id="toggleDomainBtn">Blacklist Domain</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

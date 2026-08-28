@@ -1,0 +1,60 @@
+/* AetherCursor Universal Web Injection Stylesheet */
+
+/* Apply custom cursor to all elements on web pages */
+html.aether-active, 
+html.aether-active body,
+html.aether-active * {
+  cursor: var(--aether-cursor-default, auto) !important;
+}
+
+html.aether-active.aether-hide-native,
+html.aether-active.aether-hide-native body,
+html.aether-active.aether-hide-native * {
+  cursor: none !important;
+}
+
+/* Floating Follower Cursor Layer (Universal Fail-Safe) */
+#aether-custom-cursor-follower {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 42px !important;
+  height: 42px !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: none;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+  transition: opacity 0.15s ease, transform 0.02s linear;
+}
+
+#aether-custom-cursor-follower img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  pointer-events: none !important;
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+  transform-origin: center center !important;
+}
+
+#aether-custom-cursor-follower.active {
+  display: block !important;
+}
+
+/* Canvas Particle Trail Container */
+#aether-trail-canvas {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 2147483646 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}

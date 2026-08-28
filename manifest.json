@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "AetherCursor - Custom Mouse & Pointer FX",
+  "version": "1.1.0",
+  "description": "Transform your Chrome cursor with Alolan Raichu, Pokémon presets, dynamic particle trails, sound FX, and custom uploader.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AetherCursor Controls",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*", "assets/cursors/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
